@@ -1,0 +1,32 @@
+// pages/department.js
+
+export default function Department({ department }) {
+  return (
+    <div>
+      <h1>{department.name} Department</h1>
+      <p><strong>Contact:</strong> {department.contact}</p>
+
+      <h3>Faculty Members:</h3>
+      <ul>
+        {department.faculty.map((member, index) => (
+          <li key={index}>{member}</li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+// Static Generation Function
+export async function getStaticProps() {
+  const department = {
+    name: "Computer Science Engineering",
+    contact: "cse@kluniversity.in",
+    faculty: ["Dr. A Kumar", "Dr. B Reddy", "Prof. S Teja"]
+  };
+
+  return {
+    props: {
+      department
+    }
+  };
+}
